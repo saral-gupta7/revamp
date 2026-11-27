@@ -69,9 +69,11 @@ const structuredDataGraph = pageStructuredData
 				const colors = { dark: '#080809', light: '#fafafa' };
 				const stored = () => { try { return localStorage.getItem('theme'); } catch { return null; } };
 				const preferred = () => stored() || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-				const apply = (theme, root = document) => {
+				const apply = (theme, root = document, scene = true) => {
 					const html = root.documentElement;
 					html.dataset.theme = theme;
+					// The ASCII scene swaps separately, after the fade, so it never competes with it.
+					if (scene) html.dataset.scene = theme;
 					root.querySelector('meta[name="theme-color"]')?.setAttribute('content', colors[theme]);
 					root.querySelectorAll('[data-theme-toggle]').forEach((button) => {
 						button.setAttribute('aria-pressed', String(theme === 'light'));
@@ -99,9 +101,9 @@ const structuredDataGraph = pageStructuredData
 					}
 					html.dataset.transition = 'theme';
 					let applied = false;
-					const update = () => { if (!applied) { applied = true; apply(next); } };
+					const update = () => { if (!applied) { applied = true; apply(next, document, false); } };
 					const transition = document.startViewTransition(update);
-					const cleanup = () => { delete html.dataset.transition; };
+					const cleanup = () => { delete html.dataset.transition; html.dataset.scene = html.dataset.theme; };
 					transition.ready.catch(() => {});
 					transition.finished.then(cleanup, cleanup);
 					// Never leave the toggle unresponsive if the browser skips or stalls the transition.

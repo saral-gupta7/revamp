@@ -46,12 +46,13 @@
   }
   .torii-scene { display: grid; }
   /* In light mode the art sits on ASCII Magic's own near-black plate, exactly as published. */
-  :global(:root[data-theme="light"]) .torii-scene { background: #040406; mask-image: none; }
+  :global(:root[data-scene="light"]) .torii-scene { background: #040406; mask-image: none; }
   ascii-art { display: block; width: 100%; grid-area: 1 / 1; }
   /* Night shows the sea torii; day shows Fuji at dawn. */
-  .scene-day { visibility: hidden; }
-  :global(:root[data-theme="light"]) .scene-day { visibility: visible; }
-  :global(:root[data-theme="light"]) .scene-night { visibility: hidden; }
+  /* Only the visible scene is rendered, so the hidden one never competes for frames. */
+  ascii-art.scene-day { display: none; }
+  :global(:root[data-scene="light"]) ascii-art.scene-day { display: block; }
+  :global(:root[data-scene="light"]) ascii-art.scene-night { display: none; }
   .torii-caption .scene-night, .torii-caption .scene-day { display: inline; }
   .torii-caption .scene-day { display: none; }
   :global(:root[data-theme="light"]) .torii-caption .scene-day { display: inline; }

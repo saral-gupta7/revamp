@@ -347,7 +347,7 @@ html.motion-pending .site-footer { opacity: 0; }
 .theme-icon * { transform-box: view-box; }
 .theme-enso { fill: none; stroke: currentColor; stroke-linecap: round; stroke-dasharray: 78 100; transform-origin: 16px 16px; transform: rotate(-40deg); transition: transform .45s cubic-bezier(.22,1,.36,1); }
 .theme-enso-tail { fill: none; stroke: currentColor; stroke-linecap: round; opacity: .45; transform-origin: 16px 16px; transform: rotate(-40deg); transition: transform .45s cubic-bezier(.22,1,.36,1); }
-.theme-orb { fill: #e9e2cf; transition: fill .3s ease-out; }
+.theme-orb { fill: #e9e2cf; transition: fill .3s cubic-bezier(.4,0,.2,1); }
 .theme-shade { fill: var(--color-canvas); transform-box: fill-box; transform-origin: 80% 20%; transform: scale(1); transition: transform .35s cubic-bezier(.22,1,.36,1); }
 .theme-ray { stroke: #b8402e; stroke-width: 1.2; stroke-linecap: round; opacity: 0; transform-origin: 16px 16px; transform: scale(.7); transition: opacity .25s ease-out, transform .35s cubic-bezier(.22,1,.36,1); }
 .theme-label { display: block; height: 14px; overflow: hidden; line-height: 14px; }
@@ -372,12 +372,10 @@ html.motion-pending .site-footer { opacity: 0; }
 :root[data-transition="theme"]::view-transition-old(theme-toggle) { display: none; }
 :root[data-transition="theme"]::view-transition-new(theme-toggle) { animation: none; }
 :root[data-transition="theme"]::view-transition-group(root) { animation: none; }
-:root[data-transition="theme"]::view-transition-old(root),
-:root[data-transition="theme"]::view-transition-new(root) { mix-blend-mode: normal; animation-duration: .3s; animation-timing-function: ease-out; }
-:root[data-transition="theme"]::view-transition-old(root) { animation-name: theme-fade-out; }
-:root[data-transition="theme"]::view-transition-new(root) { animation-name: theme-fade-in; }
-@keyframes theme-fade-out { to { opacity: 0; } }
-@keyframes theme-fade-in { from { opacity: 0; } }
+/* The old page stays fully opaque underneath while the new one fades in on top: no see-through midpoint, no flash. */
+:root[data-transition="theme"]::view-transition-old(root) { animation: none; mix-blend-mode: normal; }
+:root[data-transition="theme"]::view-transition-new(root) { mix-blend-mode: normal; animation: theme-fade-in .35s cubic-bezier(.4,0,.2,1) both; will-change: opacity; }
+@keyframes theme-fade-in { from { opacity: 0; } to { opacity: 1; } }
 /* Browsers without view transitions still get a gentle crossfade. */
 html.theme-fading, html.theme-fading *, html.theme-fading *::before, html.theme-fading *::after {
   transition: background-color .6s ease, color .6s ease, border-color .6s ease, fill .6s ease, opacity .6s ease !important;
