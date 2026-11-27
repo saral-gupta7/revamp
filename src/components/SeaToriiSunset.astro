@@ -45,6 +45,8 @@
     mask-image: linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent);
   }
   .torii-scene { display: grid; }
+  /* In light mode the art sits on ASCII Magic's own near-black plate, exactly as published. */
+  :global(:root[data-theme="light"]) .torii-scene { background: #040406; mask-image: none; }
   ascii-art { display: block; width: 100%; grid-area: 1 / 1; }
   /* Night shows the sea torii; day shows Fuji at dawn. */
   .scene-day { visibility: hidden; }
