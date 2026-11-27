@@ -29,16 +29,18 @@
 }
 :root[data-theme="light"] {
   color-scheme: light;
-  --color-canvas: #eeeae0;
-  --color-surface: #e5e1d5;
-  --color-mist: #e5e1d5;
-  --color-ink: #1c1b1a;
-  --color-muted: #57554f;
-  --color-faint: #66645e;
-  --color-line: #d6d1c3;
-  --color-underline: #b0ac9f;
-  --color-soft: #403e3c;
-  --glyph-opacity: .07;
+  /* Neutral paper white, near-black ink, quiet grey rules. */
+  --color-canvas: #fafafa;
+  --color-surface: #f4f4f4;
+  --color-mist: #f0f0f0;
+  --color-ink: #0a0a0a;
+  --color-muted: #595959;
+  --color-faint: #707070;
+  --color-line: #e5e5e5;
+  --color-underline: #cfcfcf;
+  --color-soft: #333333;
+  --color-card: #ffffff;
+  --glyph-opacity: .06;
   --accent-work: #205ea6; --hover-work: #1a4f8c;
   --accent-writing: #5e409d; --hover-writing: #4f3685;
   --accent-about: #3f6b2a; --hover-about: #2f5420;
@@ -46,8 +48,7 @@
   --accent-contact: #1c6c66; --hover-contact: #155550;
   --color-punch: #205ea6;
   --color-hover: #1a4f8c;
-  --on-accent: #eeeae0;
-  --color-card: #f3f0e8;
+  --on-accent: #fafafa;
 }
 
 html { scroll-behavior: smooth; }
@@ -359,28 +360,24 @@ html.motion-pending .site-footer { opacity: 0; }
 :root[data-theme="light"] .theme-ray { opacity: 1; transform: scale(1) rotate(0deg); }
 :root[data-theme="light"] .theme-label-track { transform: translateY(-14px); }
 
-/* The page itself changes like sumi ink bleeding outward from the toggle. */
-@property --ink-r { syntax: '<length>'; inherits: false; initial-value: 0px; }
+/* Theme change: one calm crossfade of the whole page (View Transitions). */
 /* Astro's router names <html> for its own transitions; reclaim it as root while the theme changes. */
-html.theme-switching { view-transition-name: root !important; }
-html.theme-switching::view-transition-group(root) { animation: none; }
-html.theme-switching::view-transition-old(root),
-html.theme-switching::view-transition-new(root) { mix-blend-mode: normal; animation-duration: 1.15s; animation-timing-function: cubic-bezier(.65,0,.35,1); animation-fill-mode: both; }
-html.theme-switching::view-transition-old(root) { animation-name: theme-ink-recede; }
-html.theme-switching::view-transition-new(root) {
-  animation-name: theme-ink-bleed;
-  -webkit-mask-image: radial-gradient(circle at var(--theme-x, 50%) var(--theme-y, 50%), #000 calc(var(--ink-r) - 120px), #000c calc(var(--ink-r) - 70px), #0004 calc(var(--ink-r) - 24px), transparent var(--ink-r));
-  mask-image: radial-gradient(circle at var(--theme-x, 50%) var(--theme-y, 50%), #000 calc(var(--ink-r) - 120px), #000c calc(var(--ink-r) - 70px), #0004 calc(var(--ink-r) - 24px), transparent var(--ink-r));
-}
-@keyframes theme-ink-bleed {
-  from { --ink-r: 0px; filter: blur(3px) saturate(.8); }
-  55% { filter: blur(0) saturate(1); }
-  to { --ink-r: calc(var(--theme-r, 150vmax) + 140px); filter: none; }
-}
-@keyframes theme-ink-recede {
-  from { transform: scale(1); filter: none; }
-  to { transform: scale(.985); filter: brightness(.94); }
-}
+:root[data-transition="theme"] { view-transition-name: root !important; }
+:root[data-transition="theme"] :not(.theme-toggle, .theme-toggle *),
+:root[data-transition="theme"] :not(.theme-toggle, .theme-toggle *)::before,
+:root[data-transition="theme"] :not(.theme-toggle, .theme-toggle *)::after { transition: none !important; }
+/* The toggle lives on its own layer so its sun/moon motion plays live over the crossfade. */
+:root[data-transition="theme"] .theme-toggle { view-transition-name: theme-toggle; }
+:root[data-transition="theme"]::view-transition-group(theme-toggle) { animation: none; }
+:root[data-transition="theme"]::view-transition-old(theme-toggle) { display: none; }
+:root[data-transition="theme"]::view-transition-new(theme-toggle) { animation: none; }
+:root[data-transition="theme"]::view-transition-group(root) { animation: none; }
+:root[data-transition="theme"]::view-transition-old(root),
+:root[data-transition="theme"]::view-transition-new(root) { mix-blend-mode: normal; animation-duration: .3s; animation-timing-function: ease-out; }
+:root[data-transition="theme"]::view-transition-old(root) { animation-name: theme-fade-out; }
+:root[data-transition="theme"]::view-transition-new(root) { animation-name: theme-fade-in; }
+@keyframes theme-fade-out { to { opacity: 0; } }
+@keyframes theme-fade-in { from { opacity: 0; } }
 /* Browsers without view transitions still get a gentle crossfade. */
 html.theme-fading, html.theme-fading *, html.theme-fading *::before, html.theme-fading *::after {
   transition: background-color .6s ease, color .6s ease, border-color .6s ease, fill .6s ease, opacity .6s ease !important;
@@ -391,5 +388,5 @@ html.theme-fading, html.theme-fading *, html.theme-fading *::before, html.theme-
   .theme-label { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  html.theme-switching::view-transition-old(root), html.theme-switching::view-transition-new(root) { animation: none; }
+  :root[data-transition="theme"]::view-transition-old(root), :root[data-transition="theme"]::view-transition-new(root) { animation: none; }
 }

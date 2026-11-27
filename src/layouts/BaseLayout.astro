@@ -66,7 +66,7 @@ const structuredDataGraph = pageStructuredData
 		<ClientRouter fallback="swap" />
 		<script is:inline>
 			(() => {
-				const colors = { dark: '#080809', light: '#eeeae0' };
+				const colors = { dark: '#080809', light: '#fafafa' };
 				const stored = () => { try { return localStorage.getItem('theme'); } catch { return null; } };
 				const preferred = () => stored() || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
 				const apply = (theme, root = document) => {
@@ -97,22 +97,16 @@ const structuredDataGraph = pageStructuredData
 						setTimeout(() => html.classList.remove('theme-fading'), 700);
 						return;
 					}
-					const rect = button.querySelector('svg')?.getBoundingClientRect() ?? button.getBoundingClientRect();
-					const x = rect.left + rect.width / 2;
-					const y = rect.top + rect.height / 2;
-					const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-					html.style.setProperty('--theme-x', x + 'px');
-					html.style.setProperty('--theme-y', y + 'px');
-					html.style.setProperty('--theme-r', r + 'px');
-					html.classList.add('theme-switching');
+					html.dataset.transition = 'theme';
 					let applied = false;
 					const update = () => { if (!applied) { applied = true; apply(next); } };
 					const transition = document.startViewTransition(update);
-					const cleanup = () => html.classList.remove('theme-switching');
+					const cleanup = () => { delete html.dataset.transition; };
+					transition.ready.catch(() => {});
 					transition.finished.then(cleanup, cleanup);
 					// Never leave the toggle unresponsive if the browser skips or stalls the transition.
 					setTimeout(update, 400);
-					setTimeout(cleanup, 1800);
+					setTimeout(cleanup, 1000);
 				});
 			})();
 			if (!window.__initialMotionBooted) {
