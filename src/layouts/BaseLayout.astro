@@ -66,7 +66,7 @@ const structuredDataGraph = pageStructuredData
 		<ClientRouter fallback="swap" />
 		<script is:inline>
 			(() => {
-				const colors = { dark: '#080809', light: '#f7f5ee' };
+				const colors = { dark: '#080809', light: '#eeeae0' };
 				const stored = () => { try { return localStorage.getItem('theme'); } catch { return null; } };
 				const preferred = () => stored() || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
 				const apply = (theme, root = document) => {
@@ -89,12 +89,18 @@ const structuredDataGraph = pageStructuredData
 					const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
 					try { localStorage.setItem('theme', next); } catch {}
 					const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-					if (!document.startViewTransition || reduced || document.hidden) { apply(next); return; }
+					const html = document.documentElement;
+					if (reduced) { apply(next); return; }
+					if (!document.startViewTransition || document.hidden) {
+						html.classList.add('theme-fading');
+						apply(next);
+						setTimeout(() => html.classList.remove('theme-fading'), 700);
+						return;
+					}
 					const rect = button.querySelector('svg')?.getBoundingClientRect() ?? button.getBoundingClientRect();
 					const x = rect.left + rect.width / 2;
 					const y = rect.top + rect.height / 2;
 					const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-					const html = document.documentElement;
 					html.style.setProperty('--theme-x', x + 'px');
 					html.style.setProperty('--theme-y', y + 'px');
 					html.style.setProperty('--theme-r', r + 'px');
@@ -106,7 +112,7 @@ const structuredDataGraph = pageStructuredData
 					transition.finished.then(cleanup, cleanup);
 					// Never leave the toggle unresponsive if the browser skips or stalls the transition.
 					setTimeout(update, 400);
-					setTimeout(cleanup, 1400);
+					setTimeout(cleanup, 1800);
 				});
 			})();
 			if (!window.__initialMotionBooted) {

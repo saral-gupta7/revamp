@@ -29,24 +29,25 @@
 }
 :root[data-theme="light"] {
   color-scheme: light;
-  --color-canvas: #f7f5ee;
-  --color-surface: #efece2;
-  --color-mist: #ebe8dd;
+  --color-canvas: #eeeae0;
+  --color-surface: #e5e1d5;
+  --color-mist: #e5e1d5;
   --color-ink: #1c1b1a;
-  --color-muted: #5c5b56;
-  --color-faint: #6e6c67;
-  --color-line: #dcd9cd;
-  --color-underline: #b7b5ac;
+  --color-muted: #57554f;
+  --color-faint: #66645e;
+  --color-line: #d6d1c3;
+  --color-underline: #b0ac9f;
   --color-soft: #403e3c;
   --glyph-opacity: .07;
   --accent-work: #205ea6; --hover-work: #1a4f8c;
   --accent-writing: #5e409d; --hover-writing: #4f3685;
   --accent-about: #3f6b2a; --hover-about: #2f5420;
-  --accent-setup: #a8480f; --hover-setup: #8a3a0b;
+  --accent-setup: #a0440e; --hover-setup: #8a3a0b;
   --accent-contact: #1c6c66; --hover-contact: #155550;
   --color-punch: #205ea6;
   --color-hover: #1a4f8c;
-  --on-accent: #f7f5ee;
+  --on-accent: #eeeae0;
+  --color-card: #f3f0e8;
 }
 
 html { scroll-behavior: smooth; }
@@ -329,7 +330,7 @@ html.motion-pending .site-footer { opacity: 0; }
 :root[data-theme="light"] .work-intro-top { color: var(--color-muted); }
 :root[data-theme="light"] .work-main .page-lead { color: var(--color-muted); }
 :root[data-theme="light"] .work-intro-rule { border-top-color: color-mix(in srgb, var(--route-accent) 40%, var(--color-line)); }
-:root[data-theme="light"] .work-card { border-color: var(--color-line); background: #fbfaf5; }
+:root[data-theme="light"] .work-card { border-color: var(--color-line); background: var(--color-card); }
 :root[data-theme="light"] .work-card-top { color: var(--color-faint); }
 :root[data-theme="light"] .work-art { border-block-color: var(--color-line); }
 :root[data-theme="light"] .work-card-description { color: var(--color-muted); }
@@ -347,26 +348,42 @@ html.motion-pending .site-footer { opacity: 0; }
 .theme-orb { fill: #e9e2cf; transition: fill .6s ease, transform .9s cubic-bezier(.7,0,.2,1); transform-origin: 16px 16px; }
 .theme-shade { fill: #000; transition: transform .9s cubic-bezier(.7,0,.2,1); transform: translate(0, 0); }
 .theme-ray { stroke: #b8402e; stroke-width: 1.2; stroke-linecap: round; opacity: 0; transform-origin: 16px 16px; transform: scale(.6) rotate(-30deg); transition: opacity .4s ease, transform .9s cubic-bezier(.7,0,.2,1); }
-.theme-label { display: grid; }
-.theme-label > span { grid-area: 1 / 1; transition: opacity .4s ease, transform .5s cubic-bezier(.7,0,.2,1); }
+.theme-label { display: block; height: 14px; overflow: hidden; line-height: 14px; }
+.theme-label-track { display: flex; flex-direction: column; transition: transform .7s cubic-bezier(.65,0,.35,1); }
+.theme-label-track > span { display: block; height: 14px; white-space: nowrap; }
 .theme-label .kanji { margin-right: 5px; font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif; font-size: 12px; }
-.theme-label-day { opacity: 0; transform: translateY(6px); }
 :root[data-theme="light"] .theme-enso { transform: rotate(140deg); stroke-dashoffset: 6; }
 :root[data-theme="light"] .theme-enso-tail { transform: rotate(140deg); }
 :root[data-theme="light"] .theme-orb { fill: #b8402e; transform: scale(.92); }
 :root[data-theme="light"] .theme-shade { transform: translate(12px, -12px); }
 :root[data-theme="light"] .theme-ray { opacity: 1; transform: scale(1) rotate(0deg); }
-:root[data-theme="light"] .theme-label-night { opacity: 0; transform: translateY(-6px); }
-:root[data-theme="light"] .theme-label-day { opacity: 1; transform: translateY(0); }
+:root[data-theme="light"] .theme-label-track { transform: translateY(-14px); }
 
-/* The page itself changes like ink spreading from the toggle. */
+/* The page itself changes like sumi ink bleeding outward from the toggle. */
+@property --ink-r { syntax: '<length>'; inherits: false; initial-value: 0px; }
+/* Astro's router names <html> for its own transitions; reclaim it as root while the theme changes. */
+html.theme-switching { view-transition-name: root !important; }
+html.theme-switching::view-transition-group(root) { animation: none; }
 html.theme-switching::view-transition-old(root),
-html.theme-switching::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
-html.theme-switching::view-transition-new(root) { animation: theme-ink-spread .85s cubic-bezier(.7,0,.2,1) both; }
-@keyframes theme-ink-spread {
-  from { clip-path: circle(0 at var(--theme-x, 50%) var(--theme-y, 50%)); filter: blur(6px); }
-  60% { filter: blur(0); }
-  to { clip-path: circle(var(--theme-r, 150vmax) at var(--theme-x, 50%) var(--theme-y, 50%)); filter: blur(0); }
+html.theme-switching::view-transition-new(root) { mix-blend-mode: normal; animation-duration: 1.15s; animation-timing-function: cubic-bezier(.65,0,.35,1); animation-fill-mode: both; }
+html.theme-switching::view-transition-old(root) { animation-name: theme-ink-recede; }
+html.theme-switching::view-transition-new(root) {
+  animation-name: theme-ink-bleed;
+  -webkit-mask-image: radial-gradient(circle at var(--theme-x, 50%) var(--theme-y, 50%), #000 calc(var(--ink-r) - 120px), #000c calc(var(--ink-r) - 70px), #0004 calc(var(--ink-r) - 24px), transparent var(--ink-r));
+  mask-image: radial-gradient(circle at var(--theme-x, 50%) var(--theme-y, 50%), #000 calc(var(--ink-r) - 120px), #000c calc(var(--ink-r) - 70px), #0004 calc(var(--ink-r) - 24px), transparent var(--ink-r));
+}
+@keyframes theme-ink-bleed {
+  from { --ink-r: 0px; filter: blur(3px) saturate(.8); }
+  55% { filter: blur(0) saturate(1); }
+  to { --ink-r: calc(var(--theme-r, 150vmax) + 140px); filter: none; }
+}
+@keyframes theme-ink-recede {
+  from { transform: scale(1); filter: none; }
+  to { transform: scale(.985); filter: brightness(.94); }
+}
+/* Browsers without view transitions still get a gentle crossfade. */
+html.theme-fading, html.theme-fading *, html.theme-fading *::before, html.theme-fading *::after {
+  transition: background-color .6s ease, color .6s ease, border-color .6s ease, fill .6s ease, opacity .6s ease !important;
 }
 
 @media (max-width: 950px) {
@@ -374,5 +391,5 @@ html.theme-switching::view-transition-new(root) { animation: theme-ink-spread .8
   .theme-label { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  html.theme-switching::view-transition-new(root) { animation: none; }
+  html.theme-switching::view-transition-old(root), html.theme-switching::view-transition-new(root) { animation: none; }
 }

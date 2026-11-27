@@ -1,9 +1,10 @@
 <figure class="torii-feature" aria-labelledby="torii-caption">
   <div class="torii-scene">
-    <ascii-art piece="sea-torii-sunset" size="5.5" aria-hidden="true"></ascii-art>
+    <ascii-art class="scene-night" piece="sea-torii-sunset" size="5.5" aria-hidden="true"></ascii-art>
+    <ascii-art class="scene-day" piece="fuji-dawn-lake" size="5.5" aria-hidden="true"></ascii-art>
   </div>
   <figcaption id="torii-caption" class="torii-caption">
-    <span>Sea Torii Sunset</span>
+    <span><span class="scene-night">Sea Torii Sunset</span><span class="scene-day">Fuji Dawn Lake</span></span>
     <span>Animated ASCII by ASCII Magic</span>
   </figcaption>
 </figure>
@@ -16,13 +17,13 @@
   const fitArt = () => {
     observer?.disconnect();
     const scene = document.querySelector<HTMLElement>('.torii-scene');
-    const art = scene?.querySelector('ascii-art');
-    if (!scene || !art) return;
+    const arts = scene ? Array.from(scene.querySelectorAll('ascii-art')) : [];
+    if (!scene || !arts.length) return;
 
     const resize = () => {
       // ASCII Magic uses 192 square cells, each 0.602 × the size attribute.
       const size = (scene.clientWidth / (192 * 0.602)).toFixed(2);
-      if (art.getAttribute('size') !== size) art.setAttribute('size', size);
+      for (const art of arts) if (art.getAttribute('size') !== size) art.setAttribute('size', size);
     };
     observer = new ResizeObserver(resize);
     observer.observe(scene);
@@ -43,7 +44,16 @@
     overflow: hidden;
     mask-image: linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent);
   }
-  ascii-art { display: block; width: 100%; }
+  .torii-scene { display: grid; }
+  ascii-art { display: block; width: 100%; grid-area: 1 / 1; }
+  /* Night shows the sea torii; day shows Fuji at dawn. */
+  .scene-day { visibility: hidden; }
+  :global(:root[data-theme="light"]) .scene-day { visibility: visible; }
+  :global(:root[data-theme="light"]) .scene-night { visibility: hidden; }
+  .torii-caption .scene-night, .torii-caption .scene-day { display: inline; }
+  .torii-caption .scene-day { display: none; }
+  :global(:root[data-theme="light"]) .torii-caption .scene-day { display: inline; }
+  :global(:root[data-theme="light"]) .torii-caption .scene-night { display: none; }
   .torii-caption {
     display: flex;
     justify-content: space-between;
