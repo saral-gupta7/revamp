@@ -37,7 +37,7 @@ const structuredDataGraph = pageStructuredData
 ---
 
 <!doctype html>
-<html lang="en" class="scheme-dark" transition:animate="none">
+<html lang="en" transition:animate="none">
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -65,6 +65,50 @@ const structuredDataGraph = pageStructuredData
 		<title>{title}</title>
 		<ClientRouter fallback="swap" />
 		<script is:inline>
+			(() => {
+				const colors = { dark: '#080809', light: '#f7f5ee' };
+				const stored = () => { try { return localStorage.getItem('theme'); } catch { return null; } };
+				const preferred = () => stored() || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+				const apply = (theme, root = document) => {
+					const html = root.documentElement;
+					html.dataset.theme = theme;
+					root.querySelector('meta[name="theme-color"]')?.setAttribute('content', colors[theme]);
+					root.querySelectorAll('[data-theme-toggle]').forEach((button) => {
+						button.setAttribute('aria-pressed', String(theme === 'light'));
+						button.setAttribute('aria-label', theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
+					});
+				};
+				apply(preferred());
+				if (window.__themeBooted) return;
+				window.__themeBooted = true;
+				document.addEventListener('astro:before-swap', (event) => apply(document.documentElement.dataset.theme || preferred(), event.newDocument));
+				document.addEventListener('astro:page-load', () => apply(document.documentElement.dataset.theme || preferred()));
+				document.addEventListener('click', (event) => {
+					const button = event.target instanceof Element && event.target.closest('[data-theme-toggle]');
+					if (!button) return;
+					const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+					try { localStorage.setItem('theme', next); } catch {}
+					const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+					if (!document.startViewTransition || reduced || document.hidden) { apply(next); return; }
+					const rect = button.querySelector('svg')?.getBoundingClientRect() ?? button.getBoundingClientRect();
+					const x = rect.left + rect.width / 2;
+					const y = rect.top + rect.height / 2;
+					const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+					const html = document.documentElement;
+					html.style.setProperty('--theme-x', x + 'px');
+					html.style.setProperty('--theme-y', y + 'px');
+					html.style.setProperty('--theme-r', r + 'px');
+					html.classList.add('theme-switching');
+					let applied = false;
+					const update = () => { if (!applied) { applied = true; apply(next); } };
+					const transition = document.startViewTransition(update);
+					const cleanup = () => html.classList.remove('theme-switching');
+					transition.finished.then(cleanup, cleanup);
+					// Never leave the toggle unresponsive if the browser skips or stalls the transition.
+					setTimeout(update, 400);
+					setTimeout(cleanup, 1400);
+				});
+			})();
 			if (!window.__initialMotionBooted) {
 				window.__initialMotionBooted = true;
 				if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
