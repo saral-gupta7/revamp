@@ -283,12 +283,13 @@ html.motion-pending .site-footer { opacity: 0; }
 .work-art-kana { position: absolute; z-index: 1; top: 5px; right: 12px; color: #ffffff12; font-size: 100px; font-weight: 800; line-height: 1; writing-mode: vertical-rl; transition: transform .55s, color .55s; }
 .work-art-caption { position: absolute; z-index: 2; bottom: 15px; left: 18px; color: #ded2bc; font-family: var(--font-mono); font-size: 10px; letter-spacing: .1em; }
 .work-art-stamp { position: absolute; z-index: 2; right: 17px; bottom: 15px; display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--route-accent); color: var(--route-accent); font-family: var(--font-mono); font-size: 8px; line-height: 1.1; text-align: center; transform: rotate(-8deg); }
-.work-card:not(.work-card--queue) :is(.orbit-diagram, .frame-diagram, .shelf-diagram) { opacity: .08; }
+.work-card:not(.work-card--queue) :is(.orbit-diagram, .frame-diagram, .shelf-diagram, .term-diagram) { opacity: .08; }
 .work-card:not(.work-card--queue) .work-art-kana { opacity: .35; }
 .work-card:not(.work-card--queue) .work-art-stamp { opacity: .65; }
 .work-card--orbit .work-art { background: #24202b; }
 .work-card--frame .work-art { background: #27211e; }
 .work-card--shelf .work-art { background: #202820; }
+.work-card--term .work-art { background: #241a1e; }
 .queue-diagram { position: absolute; top: 43px; left: 8%; display: flex; width: 78%; align-items: center; }
 .queue-diagram span { display: grid; place-items: center; flex: 0 0 48px; height: 48px; border: 1px solid #e2aa86; background: #162321; color: #eed4ac; font-family: var(--font-mono); font-size: 8px; line-height: 1.5; text-align: center; box-shadow: 4px 4px 0 #dc735c38; transition: transform .4s; }
 .queue-diagram i { flex: 1; height: 1px; background: #e2aa86; position: relative; }
@@ -304,6 +305,9 @@ html.motion-pending .site-footer { opacity: 0; }
 .frame-diagram::before { left: 50%; top: -22px; width: 1px; height: calc(100% + 44px); }.frame-diagram::after { top: 50%; left: -22px; height: 1px; width: calc(100% + 44px); }
 .frame-one, .frame-two { position: absolute; width: 55%; height: 54%; border: 1px solid #f0c297; background: #e0aa7633; }
 .frame-one { top: 6px; left: 8px; }.frame-two { right: 8px; bottom: 6px; }.frame-cut { position: absolute; z-index: 1; top: 40%; left: 44%; color: #ffd6aa; font-size: 28px; }
+.term-diagram { position: absolute; inset: 28px 22% 32px; display: flex; flex-direction: column; gap: 10px; padding: 18px 20px; border: 1px solid #e28a7f; border-radius: 6px; background: #e0766a1c; transform: rotate(-4deg); transition: transform .5s; font-family: var(--font-mono, ui-monospace, monospace); }
+.term-line { color: #f3b3a4; font-size: 15px; letter-spacing: .04em; }.term-line b { color: #ff9f6e; font-weight: 400; }
+.term-bar { height: 7px; width: 78%; border-radius: 2px; background: linear-gradient(90deg, #ff4d6d99, #ff9f4599); transition: width .5s; }.term-bar-b { width: 54%; opacity: .7; }.term-bar-c { width: 66%; opacity: .45; }
 .shelf-diagram { position: absolute; inset: 25px 20% 30px; display: flex; align-items: end; gap: 6px; border-bottom: 5px solid #c89d79; transform: rotate(-3deg); }
 .shelf-diagram span { flex: 1; height: 75%; border: 1px solid #d4a987; background: #d4a98738; transition: transform .4s; }.shelf-diagram span:nth-child(2) { height: 95%; background: #d9755b70; }.shelf-diagram span:nth-child(3) { height: 64%; }.shelf-diagram span:nth-child(4) { height: 85%; background: #e1bb8a70; }.shelf-diagram span:nth-child(5) { height: 70%; }.shelf-diagram span:nth-child(6) { height: 91%; background: #d9755b70; }
 .work-card-body { padding: 16px 14px 14px; }
@@ -322,7 +326,7 @@ html.motion-pending .site-footer { opacity: 0; }
   .work-card:hover::before { opacity: 1; transform: translate(-3px,-3px); }.work-card:hover::after { opacity: 1; transform: translate(3px,3px); }
   .work-card:hover .work-art-image { opacity: 1; filter: saturate(1); }
   .work-card:hover .work-art-grid { transform: translate(3px, -3px); }.work-card:hover .work-art-kana { transform: translateY(-5px); color: #ffffff20; }
-  .work-card:hover .queue-diagram span:nth-of-type(2) { transform: translateY(-12px); }.work-card:hover .orbit-diagram { transform: rotate(20deg); }.work-card:hover .frame-diagram { transform: rotate(3deg) scale(1.06); }.work-card:hover .shelf-diagram span:nth-child(even) { transform: translateY(-13px); }
+  .work-card:hover .queue-diagram span:nth-of-type(2) { transform: translateY(-12px); }.work-card:hover .orbit-diagram { transform: rotate(20deg); }.work-card:hover .frame-diagram { transform: rotate(3deg) scale(1.06); }.work-card:hover .shelf-diagram span:nth-child(even) { transform: translateY(-13px); }.work-card:hover .term-diagram { transform: rotate(1deg) scale(1.05); }.work-card:hover .term-bar-b { width: 70%; }
   .work-card:hover .work-arrow { transform: translate(4px, -4px); }
 }
 @media (max-width: 520px) { .work-gallery { grid-template-columns: 1fr; gap: 18px; }.work-art { height: 190px; }.work-card-description { min-height: 0; }.page-intro::after, .work-intro::after { font-size: 68px; } }

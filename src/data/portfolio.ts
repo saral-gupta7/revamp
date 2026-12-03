@@ -40,6 +40,14 @@ export const projects = [
     stack: ["React", "TanStack Start", "Neon"],
     href: "https://opencabinet.space",
   },
+  {
+    index: "05",
+    title: "ytzap",
+    description:
+      "YouTube from the terminal: metadata, thumbnails, transcripts and clips.",
+    stack: ["Go", "Bubble Tea", "yt-dlp"],
+    href: "https://ytzap-cli.vercel.app",
+  },
 ] as const;
 
 export const socials = [
