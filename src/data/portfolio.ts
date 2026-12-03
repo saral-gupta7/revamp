@@ -42,11 +42,11 @@ export const projects = [
   },
   {
     index: "05",
-    title: "ytzap",
+    title: "vidlet",
     description:
       "YouTube from the terminal: metadata, thumbnails, transcripts and clips.",
     stack: ["Go", "Bubble Tea", "yt-dlp"],
-    href: "https://ytzap-cli.vercel.app",
+    href: "https://vidlet.srlgpta.xyz",
   },
 ] as const;
 
