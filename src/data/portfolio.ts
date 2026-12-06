@@ -61,6 +61,22 @@ export const projects = [
     href: "https://cue.srlgpta.xyz",
     group: "personal",
   },
+  {
+    index: "07",
+    title: "pixel",
+    description: "Images, sorted: web-ready exports, crops, compression and favicons from the terminal.",
+    stack: ["Go", "Bubble Tea", "ImageMagick"],
+    href: "https://pixel.srlgpta.xyz",
+    group: "personal",
+  },
+  {
+    index: "08",
+    title: "ports",
+    description: "What's on :3000? A calm, live view of every listening port and the project behind it.",
+    stack: ["Go", "Bubble Tea", "gopsutil"],
+    href: "https://ports.srlgpta.xyz",
+    group: "personal",
+  },
 ] as const;
 
 export const socials = [

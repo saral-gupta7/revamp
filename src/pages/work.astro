@@ -9,7 +9,7 @@ const title = 'Work — ' + profile.name;
 const description = 'Load-bearing systems and the small tools I built for myself, by ' + profile.name + '.';
 const order = (names: string[]) => names.map((n) => projects.find((p) => p.title === n)!).filter(Boolean);
 const serious = order(['gyoretsu', 'recode', 'coordinate']);
-const personal = order(['cue', 'vidlet', 'opencabinet']);
+const personal = order(['cue', 'pixel', 'ports', 'vidlet', 'opencabinet']);
 ---
 <BaseLayout {title} {description}>
   <Header />
