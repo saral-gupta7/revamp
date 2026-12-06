@@ -61,14 +61,6 @@ export const projects = [
     href: "https://cue.srlgpta.xyz",
     group: "personal",
   },
-  {
-    index: "07",
-    title: "pin",
-    description: "PDF chores, pinned down: merge, split, reorder, compress and lock from the terminal.",
-    stack: ["Go", "Bubble Tea", "pdfcpu"],
-    href: "https://pin.srlgpta.xyz",
-    group: "personal",
-  },
 ] as const;
 
 export const socials = [
