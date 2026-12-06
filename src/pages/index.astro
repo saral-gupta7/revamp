@@ -25,7 +25,10 @@ const description = profile.name + ' is a software engineer building dependable 
     </section>
     <section class="content-section" aria-labelledby="work-title">
       <div class="section-topline"><h2 id="work-title">Selected <span class="heading-accent">work</span></h2><a href="/work/">All work <span aria-hidden="true">↗</span></a></div>
-      <div class="project-list">{projects.map((project) => <ProjectRow {project} />)}</div>
+      <p class="project-group-label">I / Load-bearing</p>
+      <div class="project-list">{projects.filter((p) => p.group === 'serious').map((project) => <ProjectRow {project} />)}</div>
+      <p class="project-group-label project-group-label--personal">II / For an audience of one</p>
+      <div class="project-list">{projects.filter((p) => p.group === 'personal').map((project) => <ProjectRow {project} />)}</div>
     </section>
     <SeaToriiSunset />
   </main>

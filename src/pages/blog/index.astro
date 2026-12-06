@@ -1,13 +1,12 @@
 ---
-import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/Header.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
-import { profile } from '../../data/portfolio';
-const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+import { profile, writing } from '../../data/portfolio';
 const title = 'Writing — ' + profile.name;
-const description = 'Notes on software engineering, systems, Linux, and learning by ' + profile.name + '.';
+const description = 'Notes on software engineering, systems, and learning by ' + profile.name + '.';
 const formatDate = new Intl.DateTimeFormat('en', { month: 'short', year: 'numeric' });
+const posts = [...writing].sort((a, b) => b.date.localeCompare(a.date));
 ---
 <BaseLayout {title} {description}>
   <Header />
@@ -18,15 +17,22 @@ const formatDate = new Intl.DateTimeFormat('en', { month: 'short', year: 'numeri
       <p class="page-lead">Things I learned while building, breaking, and figuring things out.</p>
     </header>
     <div class="writing-list">
-      {posts.map((post) => (
+      {posts.length > 0 ? posts.map((post) => (
         <article>
-          <time datetime={post.data.pubDate.toISOString()}>{formatDate.format(post.data.pubDate)}</time>
+          <time datetime={post.date}>{formatDate.format(new Date(post.date))}</time>
           <div>
-            <h2><a href={'/blog/' + post.id + '/'}>{post.data.title} <span aria-hidden="true">↗</span></a></h2>
-            <p>{post.data.description}</p>
+            <h2><a href={post.href} target="_blank" rel="noreferrer">{post.title} <span aria-hidden="true">↗</span></a></h2>
+            {post.blurb && <p>{post.blurb}</p>}
           </div>
         </article>
-      ))}
+      )) : (
+        <section class="writing-soon" aria-label="Coming soon">
+          <p class="writing-soon-kicker">近日公開 / COMING SOON</p>
+          <p class="writing-soon-line">The drafts are in review. The reviewer is slow, picky, and also me.</p>
+          <p class="writing-soon-note">Until then, the code is doing the talking. <a href="/work/">Read that instead ↗</a></p>
+          <div class="writing-soon-page" aria-hidden="true"><span></span><span></span><span></span><span class="writing-soon-caret">▍</span></div>
+        </section>
+      )}
     </div>
   </main>
   <SiteFooter />

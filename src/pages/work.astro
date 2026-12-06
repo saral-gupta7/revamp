@@ -3,10 +3,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import WorkCard from '../components/WorkCard.astro';
+import PersonalRow from '../components/PersonalRow.astro';
 import { profile, projects } from '../data/portfolio';
 const title = 'Work — ' + profile.name;
-const description = 'A closer look at the systems, learning tools and creative software built by ' + profile.name + '.';
-const workProjects = [projects[4], projects[3], projects[0], projects[2], projects[1]];
+const description = 'Load-bearing systems and the small tools I built for myself, by ' + profile.name + '.';
+const order = (names: string[]) => names.map((n) => projects.find((p) => p.title === n)!).filter(Boolean);
+const serious = order(['gyoretsu', 'recode', 'coordinate']);
+const personal = order(['cue', 'vidlet', 'opencabinet']);
 ---
 <BaseLayout {title} {description}>
   <Header />
@@ -14,12 +17,48 @@ const workProjects = [projects[4], projects[3], projects[0], projects[2], projec
     <header class="work-intro">
       <div class="work-intro-top"><p class="eyebrow">作品集 / WORK ARCHIVE</p><span>SG / 2026</span></div>
       <h1>Things made <em>with intent.</em></h1>
-      <p class="page-lead">I turn persistent questions into things people can use.</p>
-      <div class="work-intro-rule"><span>SCROLL TO EXPLORE</span><span aria-hidden="true">↓</span></div>
+      <p class="page-lead">Two shelves: the work meant to carry weight, and the tools I built because I wanted them.</p>
+      <nav class="shelf-index" aria-label="Work sections">
+        <a href="#serious"><span class="shelf-roman">I</span><span class="shelf-name">Load-bearing</span><span class="shelf-count">{serious.length} + 1 on the bench</span></a>
+        <a href="#personal" class="shelf-index-personal"><span class="shelf-roman">II</span><span class="shelf-name">Personal use</span><span class="shelf-count">{personal.length} tools</span></a>
+      </nav>
     </header>
-    <section class="work-gallery" aria-label="Projects">
-      {workProjects.map((project, index) => <WorkCard {project} {index} />)}
+
+    <section class="shelf" id="serious" aria-labelledby="serious-title">
+      <header class="shelf-head" data-glyph="本気">
+        <p class="shelf-kicker"><span>I</span> 本気 / LOAD-BEARING</p>
+        <h2 id="serious-title">Built to <em>hold weight.</em></h2>
+        <p>Systems and products meant for other people to depend on. This shelf is just getting started.</p>
+      </header>
+      <div class="work-gallery">
+        {serious.map((project, index) => <WorkCard {project} {index} />)}
+        <article class="work-card work-card--next" aria-label="Next project, in progress">
+          <div class="work-card-top"><span>PROJECT / 04</span><span>IN THE WORKSHOP</span></div>
+          <div class="next-slot" aria-hidden="true">
+            <span class="next-kana">次</span>
+            <span class="next-cursor">› building<b>▍</b></span>
+          </div>
+          <div class="work-card-body">
+            <div class="work-title-line"><h2>reserved</h2><span class="work-arrow" aria-hidden="true">…</span></div>
+            <p class="work-card-line">Something load-bearing is on the bench.</p>
+            <p class="work-card-description">This slot is held for the next serious build. It'll land here once it can survive production, and its author.</p>
+            <div class="work-card-foot"><span>TBA / TBA / TBA</span><span>SOON</span></div>
+          </div>
+        </article>
+      </div>
     </section>
+
+    <section class="shelf shelf--personal" id="personal" aria-labelledby="personal-title">
+      <header class="shelf-head" data-glyph="遊び">
+        <p class="shelf-kicker"><span>II</span> 遊び / PERSONAL USE</p>
+        <h2 id="personal-title">Made for an <em>audience of one.</em></h2>
+        <p>Tools I built to scratch my own itch, and still use most days. The audience is open to growing.</p>
+      </header>
+      <div class="personal-list">
+        {personal.map((project, index) => <PersonalRow {project} {index} />)}
+      </div>
+    </section>
+
     <div class="work-outro"><span>以上 / THAT'S ALL FOR NOW</span><a href="https://github.com/saral-gupta7" target="_blank" rel="noreferrer">More experiments on GitHub ↗</a></div>
   </main>
   <SiteFooter />

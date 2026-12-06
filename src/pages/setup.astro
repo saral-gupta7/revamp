@@ -26,7 +26,7 @@ const description = 'The software and terminal tools in ' + profile.name + '\'s 
         {software.map(({ name, role, icon, href }) => (
           <li>
             <a class="setup-app" href={href} target="_blank" rel="noopener noreferrer" aria-label={`${name}, ${role} (opens in a new tab)`}>
-              <img src={icon} alt="" width="42" height="42" loading="lazy" />
+              <img src={icon} alt="" width="26" height="26" loading="lazy" />
               <span class="setup-app-copy">
                 <strong>{name}</strong>
                 <span>{role}</span>
@@ -46,10 +46,8 @@ const description = 'The software and terminal tools in ' + profile.name + '\'s 
       <ul class="setup-tool-grid">
         {terminalTools.map(({ name, role, href }) => (
           <li>
-            <a href={href} target="_blank" rel="noopener noreferrer" aria-label={`${name}, ${role} (opens in a new tab)`}>
-              <span class="setup-tool-prompt" aria-hidden="true">›</span>
-              <span class="setup-tool-copy"><strong>{name}</strong><span>{role}</span></span>
-              <span class="setup-tool-arrow" aria-hidden="true">↗</span>
+            <a href={href} target="_blank" rel="noopener noreferrer" title={role} aria-label={`${name}, ${role} (opens in a new tab)`}>
+              <span class="setup-tool-prompt" aria-hidden="true">›</span><strong>{name}</strong><span class="setup-tool-role">{role}</span>
             </a>
           </li>
         ))}

@@ -1,0 +1,22 @@
+---
+import type { projects } from '../data/portfolio';
+import { workDetails } from '../data/work';
+type Project = (typeof projects)[number];
+interface Props { project: Project; index: number }
+const { project, index } = Astro.props;
+const detail = workDetails[project.title];
+---
+<article class="personal-row">
+  <a href={project.href} target="_blank" rel="noreferrer" aria-label={`${project.title}: ${detail.line} (opens in a new tab)`}>
+    <span class="personal-num" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+    <span class="personal-thumb" aria-hidden="true">
+      <img src={`/work/${project.title}.png`} alt="" width="1280" height="800" loading="lazy" />
+      <span class="personal-kana">{detail.kana}</span>
+    </span>
+    <span class="personal-copy">
+      <span class="personal-title"><strong>{project.title}</strong><span class="personal-line">{detail.line}</span></span>
+      <span class="personal-body">{detail.body}</span>
+      <span class="personal-foot"><span>{project.stack.join(' / ')}</span><span class="personal-go">{new URL(project.href).hostname} ↗</span></span>
+    </span>
+  </a>
+</article>

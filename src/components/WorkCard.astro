@@ -1,16 +1,10 @@
 ---
 import type { projects } from '../data/portfolio';
+import { workDetails } from '../data/work';
 type Project = (typeof projects)[number];
 interface Props { project: Project; index: number }
 const { project, index } = Astro.props;
-const details = {
-  gyoretsu: { category: 'DISTRIBUTED SYSTEMS', kana: '行列', line: 'Work should survive the unexpected.', body: 'A task queue designed around the moments when workers fail: leases, retries and durable state keep jobs moving without pretending the network is perfect.', visual: 'queue', note: 'LEASE → WORK → RETRY' },
-  coordinate: { category: 'LEARNING EXPERIENCE', kana: '探求', line: 'Follow a question further.', body: 'A focused space for learning through exploration. Coordinate brings an agentic guide and a clear interface together so curiosity can turn into a path forward.', visual: 'orbit', note: 'QUESTION → EXPLORE → LEARN' },
-  recode: { category: 'MEDIA TOOLING', kana: '変換', line: 'Make the useful edit, then move on.', body: 'Image and video processing without an account or a long setup. Recode keeps the workflow direct, putting powerful media operations within easy reach.', visual: 'frame', note: 'INPUT → PROCESS → OUTPUT' },
-  vidlet: { category: 'TERMINAL TOOLING', kana: '端末', line: 'The whole video, one keystroke away.', body: 'A fast, minimal terminal app for YouTube. Copy any piece of metadata, preview thumbnails, search transcripts and cut clips, with the keyboard or the mouse, and nine themes to match your setup.', visual: 'term', note: 'PASTE → INSPECT → CLIP' },
-  opencabinet: { category: 'OPEN WEB', kana: '収集', line: 'A better place for good finds.', body: 'A curated cabinet of resources, channels and videos. Built to make worthwhile discoveries easier to keep, browse and share.', visual: 'shelf', note: 'FIND → KEEP → RETURN' },
-} as const;
-const detail = details[project.title];
+const detail = workDetails[project.title];
 ---
 <article class={`work-card work-card--${detail.visual}`}>
   <a class="work-card-link" href={project.href} target="_blank" rel="noreferrer" aria-label={`Explore ${project.title} (opens in a new tab)`}>

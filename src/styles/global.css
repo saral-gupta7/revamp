@@ -392,3 +392,113 @@ html.theme-fading, html.theme-fading *, html.theme-fading *::before, html.theme-
 @media (prefers-reduced-motion: reduce) {
   :root[data-transition="theme"]::view-transition-old(root), :root[data-transition="theme"]::view-transition-new(root) { animation: none; }
 }
+
+/* Work shelves: I. load-bearing (catalogue cards) · II. personal use (warm, compact rows). */
+.shelf-index { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 30px; border-top: 1px solid color-mix(in srgb, var(--route-accent) 45%, var(--color-line)); }
+.shelf-index a { --shelf-accent: var(--route-accent); display: grid; grid-template-columns: 26px 1fr; grid-template-rows: auto auto; column-gap: 8px; row-gap: 3px; padding: 13px 0 12px; color: var(--color-ink); text-decoration: none; transition: padding-left .25s cubic-bezier(.2,.8,.2,1); }
+.shelf-index a + a { padding-left: 16px; border-left: 1px solid var(--color-line); }
+.shelf-index a.shelf-index-personal { --shelf-accent: var(--accent-setup); }
+.shelf-roman { grid-row: span 2; color: var(--shelf-accent); font-family: var(--font-mono); font-size: 11px; }
+.shelf-name { font-size: 13px; font-weight: 620; letter-spacing: -.02em; }
+.shelf-count { color: var(--color-faint); font-family: var(--font-mono); font-size: 9px; letter-spacing: .06em; text-transform: uppercase; }
+.shelf-index a:hover { padding-left: 4px; color: var(--shelf-accent); }
+.shelf-index a + a:hover { padding-left: 20px; }
+
+.shelf { --shelf-accent: var(--route-accent); margin-top: 46px; scroll-margin-top: 30px; }
+.shelf--personal { --shelf-accent: var(--accent-setup); --color-hover: var(--hover-setup); margin-top: 72px; }
+.shelf-head { position: relative; isolation: isolate; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px dashed color-mix(in srgb, var(--shelf-accent) 40%, var(--color-line)); }
+.shelf-head::after { content: attr(data-glyph); position: absolute; z-index: -1; top: -14px; right: 0; color: var(--color-ink); opacity: var(--glyph-opacity); font-size: 64px; font-weight: 800; line-height: 1; pointer-events: none; user-select: none; }
+.shelf-kicker { margin: 0; color: var(--shelf-accent); font-family: var(--font-mono); font-size: 10px; letter-spacing: .08em; }
+.shelf-kicker span { display: inline-grid; place-items: center; min-width: 20px; height: 20px; margin-right: 6px; border: 1px solid currentColor; border-radius: 50%; font-size: 9px; letter-spacing: 0; }
+.work-main .shelf-head h2 { margin: 14px 0 0; font-size: 21px; font-weight: 650; letter-spacing: -.045em; line-height: 1.25; }
+.shelf-head h2 em { color: var(--shelf-accent); font-style: normal; }
+.shelf-head > p:last-child { max-width: 470px; margin: 8px 0 0; color: var(--color-muted); font-size: 12.5px; line-height: 1.7; }
+
+/* The reserved slot on the serious shelf. */
+.work-card--next { border-style: dashed; background: transparent; }
+.work-card--next::before, .work-card--next::after { opacity: .25; }
+.next-slot { position: relative; display: grid; place-items: center; height: 155px; overflow: hidden; border-block: 1px dashed #3b3430; background: repeating-linear-gradient(135deg, transparent 0 9px, #ffffff06 9px 10px); }
+.next-kana { position: absolute; top: 2px; right: 14px; color: #ffffff10; font-size: 96px; font-weight: 800; line-height: 1; }
+.next-cursor { color: var(--route-accent); font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; }
+.next-cursor b { margin-left: 2px; font-weight: 400; animation: blink 1.1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.work-card--next .work-card-line { color: var(--color-muted); }
+.work-card--next .work-arrow { color: var(--color-faint); }
+
+/* Personal rows. */
+.personal-list { margin-top: -20px; }
+.personal-row a { display: grid; grid-template-columns: 22px 168px minmax(0, 1fr); gap: 16px; align-items: start; padding: 18px 0; border-bottom: 1px solid var(--color-line); color: var(--color-ink); text-decoration: none; transition: background-color .25s ease, padding .3s cubic-bezier(.2,.8,.2,1); }
+.personal-num { padding-top: 2px; color: var(--shelf-accent); font-family: var(--font-mono); font-size: 10px; }
+.personal-thumb { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; border: 1px solid #3b3430; background: #1a1816; }
+.personal-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; opacity: .85; filter: saturate(.85); transition: transform .5s cubic-bezier(.2,.8,.2,1), opacity .3s, filter .3s; }
+.personal-thumb::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, transparent 0 4px, #0002 5px 6px); pointer-events: none; }
+.personal-kana { position: absolute; z-index: 1; right: 6px; bottom: 4px; color: #ffffff30; font-size: 13px; font-weight: 800; writing-mode: vertical-rl; }
+.personal-copy { display: flex; min-width: 0; flex-direction: column; gap: 6px; }
+.personal-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.personal-title strong { font-size: 17px; font-weight: 650; letter-spacing: -.04em; }
+.personal-line { color: var(--shelf-accent); font-size: 12px; font-weight: 600; }
+.personal-body { color: var(--color-muted); font-size: 11.5px; line-height: 1.65; }
+.personal-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 14px; margin-top: 2px; color: var(--color-faint); font-family: var(--font-mono); font-size: 9px; }
+.personal-go { color: var(--shelf-accent); }
+@media (hover: hover) {
+  .personal-row a:hover { padding-left: 8px; background: linear-gradient(90deg, color-mix(in srgb, var(--shelf-accent) 7%, transparent), transparent 70%); }
+  .personal-row a:hover .personal-thumb img { transform: scale(1.05); opacity: 1; filter: saturate(1); }
+  .personal-row a:hover .personal-title strong { color: var(--shelf-accent); }
+  .work-card--next:hover { transform: none; }
+}
+@media (max-width: 520px) {
+  .shelf-index { grid-template-columns: 1fr; }
+  .shelf-index a + a { padding-left: 0; border-left: 0; border-top: 1px solid var(--color-line); }
+  .shelf-index a + a:hover { padding-left: 4px; }
+  .personal-row a { grid-template-columns: 1fr; gap: 12px; }
+  .personal-num { display: none; }
+  .shelf-head::after { font-size: 48px; }
+}
+:root[data-theme="light"] .personal-thumb { border-color: var(--color-line); }
+:root[data-theme="light"] .next-slot { border-block-color: var(--color-line); background: repeating-linear-gradient(135deg, transparent 0 9px, #0000000a 9px 10px); }
+:root[data-theme="light"] .next-kana { color: #0000000d; }
+:root[data-theme="light"] .work-card--next { background: transparent; }
+
+/* Writing: an empty page, honestly labelled. */
+.writing-soon { padding: 30px 0 34px; border-bottom: 1px solid var(--color-line); }
+.writing-list .writing-soon-kicker { margin: 0; color: var(--route-accent); font-family: var(--font-mono); font-size: 10px; letter-spacing: .08em; }
+.writing-list .writing-soon-line { max-width: 470px; margin: 14px 0 0; font-size: 17px; font-weight: 600; line-height: 1.5; letter-spacing: -.03em; }
+.writing-list .writing-soon-note { margin: 10px 0 0; color: var(--color-muted); font-size: 12.5px; }
+.writing-list .writing-soon-note a { color: var(--color-ink); text-decoration-color: var(--color-underline); }
+.writing-soon-page { display: flex; flex-direction: column; gap: 9px; max-width: 300px; margin-top: 28px; }
+.writing-soon-page span { display: block; height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--route-accent) 22%, var(--color-line)); }
+.writing-soon-page span:nth-child(2) { width: 82%; }
+.writing-soon-page span:nth-child(3) { width: 46%; }
+.writing-soon-page .writing-soon-caret { width: auto; height: auto; background: none; color: var(--route-accent); font-family: var(--font-mono); font-size: 13px; line-height: 1; animation: blink 1.1s steps(1) infinite; }
+
+/* Setup, compact: a dense app grid and a single run of terminal chips. */
+.setup-main .setup-page-section { margin-top: 34px; }
+.setup-main .setup-section-heading { margin-bottom: 0; padding-bottom: 10px; }
+.setup-main .setup-app-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
+.setup-main .setup-app-grid li { border-bottom: 1px solid var(--color-line); }
+.setup-main .setup-app-grid li:last-child { grid-column: auto; }
+.setup-main .setup-app { min-height: 0; gap: 10px; padding: 10px 8px 10px 2px; border: 0; }
+.setup-main .setup-app img { width: 26px; height: 26px; flex-basis: 26px; }
+.setup-main .setup-app-copy { gap: 1px; }
+.setup-main .setup-app-copy strong { font-size: 12px; }
+.setup-main .setup-app-copy > span { font-size: 10.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.setup-main .setup-app-arrow { font-size: 11px; }
+.setup-main .setup-app:hover, .setup-main .setup-app:focus-visible { transform: none; background: transparent; padding-left: 6px; }
+.setup-main .setup-app:hover img { transform: scale(1.08); }
+.setup-main .setup-app { transition: padding-left .2s ease; }
+.setup-main .setup-terminal-section { margin-top: 30px; }
+.setup-main .setup-tool-grid { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 14px; }
+.setup-main .setup-tool-grid a { min-height: 0; gap: 6px; padding: 6px 11px 6px 9px; border: 1px solid var(--color-line); border-radius: 99px; font-size: 12px; }
+.setup-main .setup-tool-prompt { font-size: 13px; line-height: 1; }
+.setup-main .setup-tool-grid strong { font-family: var(--font-mono); font-size: 11.5px; font-weight: 500; }
+.setup-main .setup-tool-role { color: var(--color-faint); font-size: 10.5px; }
+.setup-main .setup-tool-grid a:hover, .setup-main .setup-tool-grid a:focus-visible { padding-left: 9px; border-color: var(--route-accent); }
+@media (max-width: 760px) { .setup-main .setup-app-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) {
+  .setup-main .setup-app-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .setup-main .setup-tool-grid { display: flex; }
+  .setup-main .setup-tool-role { display: none; }
+}
+
+.project-group-label { margin: 22px 0 0; padding-bottom: 2px; color: var(--route-accent); font-family: var(--font-mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
+.project-group-label--personal { margin-top: 30px; color: var(--accent-setup); }

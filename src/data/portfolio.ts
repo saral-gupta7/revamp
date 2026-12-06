@@ -9,7 +9,7 @@ export const profile = {
   minimalPortfolio: "https://min.srlgpta.xyz",
 };
 
-// Replace the placeholder URLs when the live project links are ready.
+// group: "serious" is load-bearing work; "personal" is tools built for my own use.
 export const projects = [
   {
     index: "01",
@@ -17,6 +17,7 @@ export const projects = [
     description: "A distributed task queue with leases, retries and workers.",
     stack: ["Go", "PostgreSQL", "Docker"],
     href: "https://github.com/saral-gupta7/gyoretsu",
+    group: "serious",
   },
   {
     index: "02",
@@ -25,6 +26,7 @@ export const projects = [
       "An agentic learning experience built for focused exploration.",
     stack: ["Next.js", "FastAPI", "Python"],
     href: "https://coordinate.srlgpta.xyz",
+    group: "serious",
   },
   {
     index: "03",
@@ -32,6 +34,7 @@ export const projects = [
     description: "Account-free image and video processing in the browser.",
     stack: ["Go", "Next.js", "FFmpeg"],
     href: "https://recode.srlgpta.xyz",
+    group: "serious",
   },
   {
     index: "04",
@@ -39,6 +42,7 @@ export const projects = [
     description: "A curated library of resources, channels, videos and more.",
     stack: ["React", "TanStack Start", "Neon"],
     href: "https://opencabinet.space",
+    group: "personal",
   },
   {
     index: "05",
@@ -47,6 +51,15 @@ export const projects = [
       "YouTube from the terminal: metadata, thumbnails, transcripts and clips.",
     stack: ["Go", "Bubble Tea", "yt-dlp"],
     href: "https://vidlet.srlgpta.xyz",
+    group: "personal",
+  },
+  {
+    index: "06",
+    title: "cue",
+    description: "ffmpeg, minus the man page: a calm terminal UI for everyday media jobs.",
+    stack: ["Go", "Bubble Tea", "FFmpeg"],
+    href: "https://cue.srlgpta.xyz",
+    group: "personal",
   },
 ] as const;
 
@@ -83,3 +96,7 @@ export const techStack = [
   "Java",
   "Rust",
 ] as const;
+
+// Writing lives elsewhere (Substack, etc.). Add an entry here to list it:
+// { title: "…", href: "https://…", date: "2027-01-15", blurb: "…" }
+export const writing: { title: string; href: string; date: string; blurb?: string }[] = [];
